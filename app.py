@@ -1,11 +1,9 @@
-import sys
 import os
 import sqlite3
 import json
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse
 
-# سێرڤەری ئۆنلاین پۆرتەکە خۆی دیاری دەکات، ئەگەر نەبوو پۆرتەکە دەبێتە 8080
 PORT = int(os.environ.get("PORT", 8080))
 DB_FILE = "drivers_db.sqlite"
 
@@ -93,7 +91,6 @@ class MyHandler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     init_db()
     print(f"Server started on port {PORT}")
-    # لێرەدا دەبێت بەتاڵ بێت بۆ ئەوەی سێرڤەری ئۆنلاین پەسەندی بکات
     server = HTTPServer(('0.0.0.0', PORT), MyHandler)
     try:
         server.serve_forever()
