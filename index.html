@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نافذة المعلومات تسهيل المهمة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #4b86b4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .form-container {
+            width: 950px;
+            background-color: #4b86b4;
+            padding: 10px 20px;
+            color: black;
+        }
+        .header-title {
+            text-align: center;
+            background-color: #b33939;
+            color: white;
+            padding: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 2px;
+            margin-bottom: 10px;
+            width: 65%;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #801f1f;
+        }
+        .counter-box {
+            text-align: center;
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 35%;
+            margin: 0 auto 20px auto;
+            border-radius: 4px;
+            border: 1px solid #34495e;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            direction: rtl;
+        }
+        .layout-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .layout-table td {
+            vertical-align: top;
+            padding: 0;
+        }
+        .field-group {
+            display: flex;
+            align-items: center;
+            border: 1px solid #fff;
+            border-radius: 2px;
+            margin-bottom: 10px;
+            direction: rtl;
+        }
+        .field-label {
+            width: 42%;
+            background-color: #d1ccc0;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            color: #000;
+            border-right: 1px solid #fff;
+        }
+        .field-input {
+            width: 58%;
+            padding: 8px;
+            border: none;
+            background-color: white;
+            font-size: 14px;
+            outline: none;
+            text-align: center;
+            font-weight: bold;
+        }
+        .controls-section {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 290px;
+            direction: rtl;
+        }
+        .btn-yellow {
+            background-color: #ffca28;
+            color: black;
+            border: 1px solid #b8860b;
+            padding: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 2px;
+            font-size: 14px;
+        }
+        .btn-wide {
+            grid-column: span 2;
+            margin-bottom: 5px;
+        }
+        .info-footer {
+            margin-top: 30px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        .footer-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .white-box-red-text {
+            width: 68%;
+            background-color: white;
+            color: #b33939;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            direction: rtl;
+            border: 1px solid #fff;
+        }
+        .search-container-bottom {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            width: 295px;
+            direction: rtl;
+        }
+        .btn-search {
+            width: 35%;
+            background-color: #d1ccc0;
+            border: 1px solid #fff;
+            padding: 7px 0;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .search-input {
+            width: 65%;
+            padding: 7px;
+            border: 1px solid #fff;
+            border-radius: 2px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .excel-container {
+            width: 68%;
+            display: flex;
+            justify-content: flex-start;
+            direction: rtl;
+            margin-top: 5px;
+        }
+        .btn-excel {
+            background-color: #ffca28;
+            color: #b33939;
+            border: 1px solid #b8860b;
+            padding: 8px 45px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header-title">نافذة المعلومات تسهيل المهمة</div>
+    
+    <div id="recordCounter" class="counter-box">عدد السجلات الحالية: 0</div>
+    
+    <table class="layout-table">
+        <tr>
+            <td style="width: 44%; padding-right: 25px;">
+                <div class="field-group">
+                    <div class="field-label">رقم العجلة</div>
+                    <input type="text" id="carNumber" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">العائدية</div>
+                    <input type="text" id="alignment" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">نوع العجلة</div>
+                    <input type="text" id="carType" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">اسم المالك</div>
+                    <input type="text" id="ownerName" class="field-input">
+                </div>
+
+                <div class="controls-section">
+                    <div class="buttons-grid">
+                        <button class="btn-yellow" onclick="navigate('next')">السجل التالي</button>
+                        <button class="btn-yellow" onclick="navigate('prev')">السجل السابق</button>
+                        <button class="btn-yellow" onclick="navigate('last')">السجل الأخير</button>
+                        <button class="btn-yellow" onclick="navigate('first')">السجل الأول</button>
+                        <button class="btn-yellow btn-wide" onclick="dbSave()">اضافة سجل</button>
+                    </div>
+                </div>
+            </td>
+
+            <td style="width: 56%; padding-left: 15px;">
+                <div class="field-group">
+                    <div class="field-label">اسم الاول</div>
+                    <input type="text" id="firstName" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">اسم الاب</div>
+                    <input type="text" id="fatherName" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">جد الاب</div>
+                    <input type="text" id="grandFatherName" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">اب الجد</div>
+                    <input type="text" id="greatGrandFatherName" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">الالقب</div>
+                    <input type="text" id="lastName" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">اسم الام الثلاثي</div>
+                    <input type="text" id="motherName" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">رقم بطاقة الموحدة(12) رقم في الوجه</div>
+                    <input type="text" id="nationalId" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">تاريخ الولادة يوم/شهر/سنة</div>
+                    <input type="text" id="birthDate" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">محافظة السكن</div>
+                    <input type="text" id="governorate" class="field-input">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">اسم المنطقة والعنوان الدقيق</div>
+                    <input type="text" id="areaName" class="field-input">
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="info-footer">
+        <div class="footer-row">
+            <div class="search-container-bottom">
+                <button class="btn-search" onclick="dbSearch()">بحث بالاسم</button>
+                <input type="text" id="searchBox" class="search-input" value="رضا عزيز بابارسول">
+            </div>
+            <div class="white-box-red-text">
+                عدم ترك اي حقل فارغ وبخلافه يلغى تسهيل المهمة للسائق او العجلة
+            </div>
+        </div>
+
+        <div class="footer-row" style="justify-content: flex-end;">
+            <div class="white-box-red-text">
+                الارقام الجديدة تكتب كالتالي مع كتابة العائدية: 11 W 123
+            </div>
+        </div>
+
+        <div class="excel-container">
+            <button class="btn-excel" onclick="window.print()">قوائم الاكسل</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let dbRecords = [];
+    let currentIdx = -1;
+
+    async function loadRecords() {
+        try {
+            const res = await fetch('/get_records');
+            dbRecords = await res.json();
+            document.getElementById('recordCounter').innerText = "عدد السجلات الحالية: " + dbRecords.length;
+            if(dbRecords.length > 0) {
+                currentIdx = dbRecords.length - 1;
+                showRecord(currentIdx);
+            } else {
+                clearForm();
+            }
+        } catch (e) {
+            console.log("Error loading data");
+        }
+    }
+
+    function showRecord(idx) {
+        if(idx >= 0 && idx < dbRecords.length) {
+            const r = dbRecords[idx];
+            document.getElementById('carNumber').value = r.carNumber || '';
+            document.getElementById('alignment').value = r.alignment || '';
+            document.getElementById('carType').value = r.carType || '';
+            document.getElementById('ownerName').value = r.ownerName || '';
+            document.getElementById('firstName').value = r.firstName || '';
+            document.getElementById('fatherName').value = r.fatherName || '';
+            document.getElementById('grandFatherName').value = r.grandFatherName || '';
+            document.getElementById('greatGrandFatherName').value = r.greatGrandFatherName || '';
+            document.getElementById('lastName').value = r.lastName || '';
+            document.getElementById('motherName').value = r.motherName || '';
+            document.getElementById('nationalId').value = r.nationalId || '';
+            document.getElementById('birthDate').value = r.birthDate || '';
+            document.getElementById('governorate').value = r.governorate || '';
+            document.getElementById('areaName').value = r.areaName || '';
+            currentIdx = idx;
+        }
+    }
+
+    function clearForm() {
+        const inputs = document.querySelectorAll('.field-input');
+        inputs.forEach(input => input.value = '');
+    }
+
+    async function dbSave() {
+        const record = {
+            carNumber: document.getElementById('carNumber').value,
+            alignment: document.getElementById('alignment').value,
+            carType: document.getElementById('carType').value,
+            ownerName: document.getElementById('ownerName').value,
+            firstName: document.getElementById('firstName').value,
+            fatherName: document.getElementById('fatherName').value,
+            grandFatherName: document.getElementById('grandFatherName').value,
+            greatGrandFatherName: document.getElementById('greatGrandFatherName').value,
+            lastName: document.getElementById('lastName').value,
+            motherName: document.getElementById('motherName').value,
+            nationalId: document.getElementById('nationalId').value,
+            birthDate: document.getElementById('birthDate').value,
+            governorate: document.getElementById('governorate').value,
+            areaName: document.getElementById('areaName').value
+        };
+
+        if(!record.firstName || !record.fatherName) {
+            alert("تکايە ناوى يەکەم و باوک پڕبکەرەوە!");
+            return;
+        }
+
+        const res = await fetch('/save_record', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(record)
+        });
+        const result = await res.json();
+        alert(result.message);
+        loadRecords();
+    }
+
+    function dbSearch() {
+        const query = document.getElementById('searchBox').value.trim().toLowerCase();
+        if(!query) return;
+        const idx = dbRecords.findIndex(r => {
+            const full = (r.firstName + ' ' + r.fatherName + ' ' + r.grandFatherName).toLowerCase();
+            return full.includes(query) || (r.ownerName && r.ownerName.toLowerCase().includes(query));
+        });
+        if(idx >= 0) showRecord(idx);
+        else alert("ئەم ناوە نەدۆزرایەوە!");
+    }
+
+    function navigate(act) {
+        if(dbRecords.length === 0) return;
+        if(act === 'first') showRecord(0);
+        else if(act === 'last') showRecord(dbRecords.length - 1);
+        else if(act === 'next' && currentIdx < dbRecords.length - 1) showRecord(currentIdx + 1);
+        else if(act === 'prev' && currentIdx > 0) showRecord(currentIdx - 1);
+    }
+
+    window.onload = loadRecords;
+</script>
+
+</body>
+</html>
